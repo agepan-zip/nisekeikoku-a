@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>セキュリティセンター エラー: 1</title>
+    <style>
+        body {
+            background-color: #c62828;
+            color: white;
+            margin: 0;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #000000;
+            z-index: 9999;
+        }
+        .window {
+            max-width: 450px;
+            margin: 100px auto;
+            background: #004578;
+            padding: 20px;
+            height: 450px;
+        }
+        a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+         <p style="text-align: center;">
+    すぐにロックを解除してください。<br>
+    あなたのコンピュータを再起動しないでください。
+    </p>
+    </div>
+    <div class="window">
+        <h1>mindomsによってコンピュータを保護されました。</h1>
+        mindoms securityは警告を出しました。<br>
+        このページを閉じた場合、データが盗まれます。
+        以下のページでロックを解除してください。<br>
+        <h2><a href="https://www.youtube.com/@Komeiji_Fran"><b>ロックを解除</b></a></h2>
+        ロックを解除しない場合、以下のデータが盗まれます。<br>
+        ・電子メールアドレス<br>
+        ・youtubeのチャンネル<br>
+        ・アイデンティティ<br>
+        ・明日の夜ご飯
+    </div>
+    <script>
+        let audio = null;
+
+document.addEventListener('click', () => {
+    const isFullscreen = document.fullscreenElement || 
+                         document.mozFullScreenElement || 
+                         document.webkitFullscreenElement || 
+                         document.msFullscreenElement;
+
+    if (!isFullscreen) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.mozRequestFullScreen) el.mozRequestFullScreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else if (el.msRequestFullscreen) el.msRequestFullscreen();
+
+        if (!audio) {
+            audio = new Audio('warning.mp3');
+            audio.loop = true;
+        }
+        audio.play().catch(e => console.log(e));
+    } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+});
+
+    </script>
+</body>
+</html>
